@@ -1,0 +1,1996 @@
+{
+  "info": {
+    "_postman_id": "c7b7f4d1-bb62-4878-9f50-e395d5e8b55c",
+    "name": "Ecommerce-final-project-api Copy",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "28329208"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Address",
+          "item": [
+            {
+              "name": "Add Address",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/vnd.api+json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"address_line_1\" : \"tesksajdlkasjd\",\r\n    \"address_line_2\" : \"akldjalkjdlkajsdlka\",\r\n    \"city\" : \"pp\",\r\n    \"stats\" : \"khan jomka morn\",\r\n    \"country_code\" : \"389183\",\r\n    \"postal_code\" :\"9130913901\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/auth/addresses",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "auth", "addresses"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Detail Address",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/vnd.api+json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/profile/addresses",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "profile", "addresses"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Address",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"address_line_1\" : \"sjsjsjsjsj\",\r\n    \"address_line_2\" : \"akldjalkjdlkajsdlka\",\r\n    \"city\" : \"pp\",\r\n    \"stats\" : \"khan jomka morn\",\r\n    \"country_code\" : \"389183\",\r\n    \"postal_code\" :\"9130913901\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/profile/addresses/1",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "profile", "addresses", "1"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Address",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"address_line_1\" : \"sjsjsjsjsj\",\r\n    \"address_line_2\" : \"akldjalkjdlkajsdlka\",\r\n    \"city\" : \"pp\",\r\n    \"stats\" : \"khan jomka morn\",\r\n    \"country_code\" : \"389183\",\r\n    \"postal_code\" :\"9130913901\"\r\n}"
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/profile/addresses/1",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "profile", "addresses", "1"]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Profile",
+          "item": [
+            {
+              "name": "Profile Update",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "multipart/form-data",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"full_name\" : \"\",\r\n    \"email\" : \"\",\r\n    \"gender\" : \"\",\r\n    \"phone\" : \"\",\r\n    \"dob\" : \"\",\r\n    \"image\" : \"\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/profile/profile-update",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "profile", "profile-update"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "profile-image-update",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "image",
+                      "type": "file",
+                      "src": "/D:/475657214_1999730863829162_2041979839465871167_n.jpg"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/buyer/profile-image-update",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "buyer", "profile-image-update"]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function()  {\r",
+                  "    var res = pm.response.json()\r",
+                  "    console.log(res)\r",
+                  "    pm.collectionVariables.set('token', res.data.access_token)\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/vnd.api+json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "//admin\r\n// {\r\n//     \"email\" : \"admin@example.com\",\r\n//     \"password\" : \"passwords\"\r\n// }\r\n//seller\r\n{\r\n    \"email\" : \"seller@example.com\",\r\n    \"password\" : \"passwords\"\r\n}\r\n//buyer\r\n// {\r\n//     \"email\" : \"buyer@example.com\",\r\n//     \"password\" : \"passwords\"\r\n// }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{ecommerce}}/api/auth/login",
+              "host": ["{{ecommerce}}"],
+              "path": ["api", "auth", "login"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "register",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function()  {\r",
+                  "    var res = pm.response.json()\r",
+                  "    console.log(res)\r",
+                  "    pm.collectionVariables.set('token', res.data.access_token)\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/vnd.api+json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "full_name",
+                  "value": "test",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "test@gmail.com",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "test1234",
+                  "type": "text"
+                },
+                {
+                  "key": "password_confirmation",
+                  "value": "test1234",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": "/D:/475657214_1999730863829162_2041979839465871167_n.jpg"
+                },
+                {
+                  "key": "phone",
+                  "value": "0913123222",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{ecommerce}}/api/auth/register",
+              "host": ["{{ecommerce}}"],
+              "path": ["api", "auth", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{ecommerce}}/api/auth/me",
+              "host": ["{{ecommerce}}"],
+              "path": ["api", "auth", "me"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "refresh",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function()  {\r",
+                  "    var res = pm.response.json()\r",
+                  "    console.log(res)\r",
+                  "    pm.collectionVariables.set('token', res.data.access_token)\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{ecommerce}}/api/auth/refresh",
+              "host": ["{{ecommerce}}"],
+              "path": ["api", "auth", "refresh"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{ecommerce}}/api/auth/logout",
+              "host": ["{{ecommerce}}"],
+              "path": ["api", "auth", "logout"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Seller",
+          "item": [
+            {
+              "name": "All",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/vnd.api+json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\" : \"nadia32@example.com\",\r\n    \"password\" : \"passwords\"\r\n}"
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/sellers/data?page=1&per_page=15",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "sellers", "data"],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "per_page",
+                      "value": "15"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Detail",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/sellers/detail/1",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "sellers", "detail", "1"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Search",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/sellers/search?page=1&per_page=15&search=kjald",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "sellers", "search"],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "per_page",
+                      "value": "15"
+                    },
+                    {
+                      "key": "search",
+                      "value": "kjald"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "User",
+          "item": [
+            {
+              "name": "All",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/users/data",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "users", "data"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Detail",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/users/detail/3",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "users", "detail", "3"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Ban",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/users/4/ban",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "users", "4", "ban"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Unban",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/vnd.api+json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\" : \"nadia32@example.com\",\r\n    \"password\" : \"passwords\"\r\n}"
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/users/4/unban",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "users", "4", "unban"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Search",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/users/search?per_page=10&page=1&search=admin",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "users", "search"],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "10"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "search",
+                      "value": "admin"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Role",
+          "item": [
+            {
+              "name": "All Roles",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/roles?per_page=15&page=1",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "roles"],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "15"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Add Roles",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\" : \"seller\",\r\n    \"description\" : \"The role can sell prodcut manage product and more\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/roles",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "roles"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Roles",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/roles/2",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "roles", "2"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Roles",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\" : \"buyer\",\r\n    \"description\" : \"teaskdjadla\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/roles/2",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "roles", "2"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Detail Role",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/roles/1",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "roles", "1"]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Seller Request",
+          "item": [
+            {
+              "name": "All",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/vnd.api+json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\" : \"nadia32@example.com\",\r\n    \"password\" : \"passwords\"\r\n}"
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/request-as-sellers",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "request-as-sellers"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Approval",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": []
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/sellers/approval/1",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "sellers", "approval", "1"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Remove",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/request-as-sellers/1",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "request-as-sellers", "1"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Rejected",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/sellers/rejected/4",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "sellers", "rejected", "4"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Detail",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/request-as-sellers/detail/1",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "request-as-sellers", "detail", "1"]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Product",
+          "item": [
+            {
+              "name": "All",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/products/data?per_page=10&page=1",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "products", "data"],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "10"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "search",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/products/search?per_page=10&page=1&search=asjdkasjdlaksd",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "products", "search"],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "10"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "search",
+                      "value": "asjdkasjdlaksd"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "detail",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/products/detail/12",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "products", "detail", "12"]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Buyer",
+          "item": [
+            {
+              "name": "All",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/buyers/data",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "buyers", "data"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Search",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/buyers/search",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "buyers", "search"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Detail",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/buyers/detail/2",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "buyers", "detail", "2"]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Order",
+          "item": [
+            {
+              "name": "All",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/orders/data",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "orders", "data"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Detail",
+              "request": {
+                "method": "GET",
+                "header": []
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Banners",
+          "item": [
+            {
+              "name": "Add",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"banners\": [\r\n        {\r\n            \"product_id\": 12,\r\n            \"status\": \"active\"\r\n        },\r\n        {\r\n            \"product_id\" : 13,\r\n            \"status\": \"active\"\r\n        }\r\n    ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/banners",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "banners"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "All",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/banners?per_page&page",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "banners"],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": null
+                    },
+                    {
+                      "key": "page",
+                      "value": null
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Detail",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/banners/1",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "banners", "1"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/banners/",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "banners", ""]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/admin/banners/1",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "admin", "banners", "1"]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "dashboard",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Product Browser",
+      "item": [
+        {
+          "name": "All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{ecommerce}}/api/product/list?per_page=15&page=1",
+              "host": ["{{ecommerce}}"],
+              "path": ["api", "product", "list"],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "15",
+                  "description": "limit range [5,15,30]"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Detail",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "{{ecommerce}}/api/product/detail/2",
+              "host": ["{{ecommerce}}"],
+              "path": ["api", "product", "detail", "2"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "{{ecommerce}}/api/product/search?search=T Shirt&category_id=&min_price=&max_price=40",
+              "host": ["{{ecommerce}}"],
+              "path": ["api", "product", "search"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "T Shirt"
+                },
+                {
+                  "key": "category_id",
+                  "value": ""
+                },
+                {
+                  "key": "min_price",
+                  "value": ""
+                },
+                {
+                  "key": "max_price",
+                  "value": "40"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Top Sale Today",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "{{ecommerce}}/api/product/top-sale-today-list?page=1&per_page=15",
+              "host": ["{{ecommerce}}"],
+              "path": ["api", "product", "top-sale-today-list"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "per_page",
+                  "value": "15"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Best Sell Product",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{ecommerce}}/api/product/best-sell-product-list?page&per_page",
+              "host": ["{{ecommerce}}"],
+              "path": ["api", "product", "best-sell-product-list"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": null
+                },
+                {
+                  "key": "per_page",
+                  "value": null
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Explore Our Product",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{ecommerce}}/api/product/explore-our-product-list?page&per_page",
+              "host": ["{{ecommerce}}"],
+              "path": ["api", "product", "explore-our-product-list"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": null
+                },
+                {
+                  "key": "per_page",
+                  "value": null
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Home",
+      "item": [
+        {
+          "name": "Banner",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{ecommerce}}/api/home/banners",
+              "host": ["{{ecommerce}}"],
+              "path": ["api", "home", "banners"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{ecommerce}}/api/home/category",
+              "host": ["{{ecommerce}}"],
+              "path": ["api", "home", "category"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Top Sale Today",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{ecommerce}}/api/home/top-sale-today",
+              "host": ["{{ecommerce}}"],
+              "path": ["api", "home", "top-sale-today"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Best Sale Product",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{ecommerce}}/api/home/best-selling-product",
+              "host": ["{{ecommerce}}"],
+              "path": ["api", "home", "best-selling-product"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Explore Our Product",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{ecommerce}}/api/home/explore-our-product",
+              "host": ["{{ecommerce}}"],
+              "path": ["api", "home", "explore-our-product"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Buyer",
+      "item": [
+        {
+          "name": "Cart",
+          "item": [
+            {
+              "name": "All",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/buyer/carts?per_page=15&page=1",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "buyer", "carts"],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "15"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Add",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"product_id\" : 2,\r\n    \"quantity\" : 10\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/buyer/carts",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "buyer", "carts"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n   \"quantity\" : 20\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/buyer/carts/1",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "buyer", "carts", "1"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/buyer/carts/1",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "buyer", "carts", "1"]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Orders",
+          "item": [
+            {
+              "name": "Orders",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"status\": \"pending\",\r\n    \"payment_status\": \"unpaid\",\r\n    \"payment_method\": \"cod\",\r\n    \"order_items\": [\r\n        {\r\n            \"product_id\": 3,\r\n            \"seller_id\": 1,\r\n            \"quantity\": 2,\r\n            \"price\": 24.00,\r\n            \"attributes\": {\r\n                \"color\": [\r\n                    \"Beige\"\r\n                ],\r\n                \"size\": [\r\n                    \"L\"\r\n                ]\r\n            }\r\n        },\r\n        {\r\n            \"product_id\": 2,\r\n            \"seller_id\": 1,\r\n            \"quantity\": 1,\r\n            \"price\": 12.00,\r\n            \"attributes\": {\r\n                \"color\": [\r\n                    \"Black\"\r\n                ],\r\n                \"size\": [\r\n                    \"39\",\r\n                    \"41\"\r\n                ]\r\n            }\r\n        }\r\n    ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/buyer/orders",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "buyer", "orders"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "All Order",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/buyer/orders/data?per_page=15&page",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "buyer", "orders", "data"],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "15"
+                    },
+                    {
+                      "key": "page",
+                      "value": null
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Detail",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/buyer/orders/detail/3",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "buyer", "orders", "detail", "3"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/buyer/orders/cancel/3",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "buyer", "orders", "cancel", "3"]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Review",
+          "item": [
+            {
+              "name": "Store",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/vnd.api+json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"product_id\" : 2,\r\n    \"rating\" : 4,\r\n    \"comment\" : \"product is good\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/buyer/reviews",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "buyer", "reviews"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "All",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/vnd.api+json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"product_id\" : 2,\r\n    \"rating\" : 4,\r\n    \"comment\" : \"product is good\"\r\n}"
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/buyer/reviews/data/2?per_page=15&page=1",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "buyer", "reviews", "data", "2"],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "15"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "detail",
+              "request": {
+                "method": "GET",
+                "header": []
+              },
+              "response": []
+            },
+            {
+              "name": "Update",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"comment\" : \"skjdlkasjdlkajdlkas\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/buyer/reviews/update/1",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "buyer", "reviews", "update", "1"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Remove",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"comment\" : \"skjdlkasjdlkajdlkas\"\r\n}"
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/buyer/reviews/delete/1",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "buyer", "reviews", "delete", "1"]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Request Seller",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/vnd.api+json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"description\" : \"I would like to request as a seller to sell the product like close or something else\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{ecommerce}}/api/request-as-seller",
+              "host": ["{{ecommerce}}"],
+              "path": ["api", "request-as-seller"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Seller",
+      "item": [
+        {
+          "name": "Products",
+          "item": [
+            {
+              "name": "All Products",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/vnd.api+json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ecommerce}}/api/seller/products?per_page=20&page=1",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "seller", "products"],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "20"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Product",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/seller/products/6",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "seller", "products", "6"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Search Product",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/seller/product/search?search=T Shirt&category_id&in_stock&min_price&max_price",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "seller", "product", "search"],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "T Shirt"
+                    },
+                    {
+                      "key": "category_id",
+                      "value": null
+                    },
+                    {
+                      "key": "in_stock",
+                      "value": null
+                    },
+                    {
+                      "key": "min_price",
+                      "value": null
+                    },
+                    {
+                      "key": "max_price",
+                      "value": null
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Detail Product",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/seller/products/3",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "seller", "products", "3"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Image",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "current_image[]",
+                      "value": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "image[]",
+                      "type": "file",
+                      "src": [
+                        "/D:/ecommerce-image/Loafer_-_fog_blue_e23af8f2-f05b-457b-b6de-c7fe678ffbfe.png",
+                        "/D:/ecommerce-image/Loafer-orange_5.png",
+                        "/D:/ecommerce-image/Loafer-orange_7.png"
+                      ]
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/seller/products-image/3",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "seller", "products-image", "3"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Attribute",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"old_color\" : [\"Beige\"],\r\n    \"old_size\" : [\"39\", \"40\"],\r\n    \"color\" : [\"Fog Blue\"],\r\n    \"size\" : [\"39\"]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/seller/products-attribute-update/3",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "seller", "products-attribute-update", "3"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "edit",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ecommerce}}/api/seller/products-edit/3",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "seller", "products-edit", "3"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"id\": 3,\r\n    \"category_id\": 3,\r\n    \"seller_id\": 1,\r\n    \"name\": \"Old Money Suede Loafers\",\r\n    \"slug\": \"old-money-suede-loafers\",\r\n    \"description\": \"Step into elegance, no matter where you are.\\nNEW QUALITY UPDATE - Old Money's Luxury Slip-Ons, the icon of refined style and ultimate comfort. These loafers are made from meticulously crafted suede with detailed stitching. Our new updated loafers now contain a supportive insole, something that is rarely seen with loafers, but we managed to do it. They promise both lasting quality and a heavenly fit. And unlike other brands, we can offer these loafers at a fair price\",\r\n    \"price\": \"45.00\",\r\n    \"stock\": 16,\r\n    \"sale_price\": \"55.63\",\r\n    \"status\": \"active\",\r\n    \"sale_count\": 4,\r\n    \"review_count\": 0,\r\n    \"image\": {\r\n        \"Loafer_-_fog_blue_e23af8f2-f05b-457b-b6de-c7fe678ffbfe.png\": \"products/2/TG9hZmVyXy1fZm9nX2JsdWVfZTIzYWY4ZjItZjA1Yi00NTdiLWI2ZGUtYzdmZTY3OGZmYmZl.png\",\r\n        \"Loafer-orange_5.png\": \"products/2/TG9hZmVyLW9yYW5nZV81.png\",\r\n        \"Loafer-orange_7.png\": \"products/2/TG9hZmVyLW9yYW5nZV83.png\"\r\n    },\r\n    \"top_today_sold\": 0,\r\n    \"top_monthly_sold\": 0,\r\n    \"free_delivery\": true,\r\n    \"delivery_fee\": \"0.00\",\r\n    \"in_stock\": true,\r\n    \"badge\": \"none\",\r\n    \"point\": 0,\r\n    \"attributes\": {\r\n        \"color\": [\r\n            \"Marine Blue\",\r\n            \"Black\",\r\n            \"Fog Blue\"\r\n        ],\r\n        \"size\": [\r\n            \"41\",\r\n            \"42\",\r\n            \"39\"\r\n        ]\r\n    }\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/seller/products-update/3",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "seller", "products-update", "3"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Add Product",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "category_id",
+                      "value": "3",
+                      "type": "text"
+                    },
+                    {
+                      "key": "name",
+                      "value": "Old Money Suede Loafers",
+                      "type": "text"
+                    },
+                    {
+                      "key": "description",
+                      "value": "Step into elegance, no matter where you are.\nNEW QUALITY UPDATE - Old Money's Luxury Slip-Ons, the icon of refined style and ultimate comfort. These loafers are made from meticulously crafted suede with detailed stitching. Our new updated loafers now contain a supportive insole, something that is rarely seen with loafers, but we managed to do it. They promise both lasting quality and a heavenly fit. And unlike other brands, we can offer these loafers at a fair price",
+                      "type": "text"
+                    },
+                    {
+                      "key": "price",
+                      "value": "45",
+                      "type": "text"
+                    },
+                    {
+                      "key": "stock",
+                      "value": "20",
+                      "type": "text"
+                    },
+                    {
+                      "key": "sale_price",
+                      "value": "54.63",
+                      "type": "text"
+                    },
+                    {
+                      "key": "status",
+                      "value": "active",
+                      "type": "text"
+                    },
+                    {
+                      "key": "free_delivery",
+                      "value": "1",
+                      "type": "text"
+                    },
+                    {
+                      "key": "delivery_fee",
+                      "value": "0",
+                      "type": "text"
+                    },
+                    {
+                      "key": "in_stock",
+                      "value": "1",
+                      "type": "text"
+                    },
+                    {
+                      "key": "image[]",
+                      "type": "file",
+                      "src": [
+                        "/D:/ecommerce-image/Loafer_-_fog_blue_e23af8f2-f05b-457b-b6de-c7fe678ffbfe.png",
+                        "/D:/ecommerce-image/Loafer-orange_5.png",
+                        "/D:/ecommerce-image/Loafer-orange_7.png"
+                      ]
+                    },
+                    {
+                      "key": "color[]",
+                      "value": "Beige",
+                      "type": "text"
+                    },
+                    {
+                      "key": "color[]",
+                      "value": "Marine Blue",
+                      "type": "text"
+                    },
+                    {
+                      "key": "color[]",
+                      "value": "Black",
+                      "type": "text"
+                    },
+                    {
+                      "key": "size[]",
+                      "value": "39",
+                      "type": "text"
+                    },
+                    {
+                      "key": "size[]",
+                      "value": "40",
+                      "type": "text"
+                    },
+                    {
+                      "key": "size[]",
+                      "value": "41",
+                      "type": "text"
+                    },
+                    {
+                      "key": "size[]",
+                      "value": "42",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{ecommerce}}/api/seller/products",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "seller", "products"]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Categories",
+          "item": [
+            {
+              "name": "All Category",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/seller/categories",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "seller", "categories"]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Order Item",
+          "item": [
+            {
+              "name": "All",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{ecommerce}}/api/seller/order-items/data?per_page=15&page=1",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "seller", "order-items", "data"],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "15"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Detail",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ecommerce}}/api/seller/order-items/detail/3",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "seller", "order-items", "detail", "3"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Search",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ecommerce}}/api/seller/order-items/search?search&per_page=15&page=1",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "seller", "order-items", "search"],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": null
+                    },
+                    {
+                      "key": "per_page",
+                      "value": "15"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Order Graph",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ecommerce}}/api/seller/order-items-graph",
+                  "host": ["{{ecommerce}}"],
+                  "path": ["api", "seller", "order-items-graph"]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{ecommerce}}/api/seller/dashboard",
+              "host": ["{{ecommerce}}"],
+              "path": ["api", "seller", "dashboard"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [""]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": "1"
+    }
+  ]
+}
